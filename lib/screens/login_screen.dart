@@ -1,11 +1,13 @@
+import 'dart:convert';
+
+import 'package:app_turismo/controllers/theme_controller.dart';
 import 'package:flutter/material.dart';
-import 'home_screen.dart';
-import 'package:http/http.dart' as http
+import 'package:http/http.dart' as http;
 
-class LoginScreen extends StatefulWidget {
-  final VoidCallback alterarTema;
 
-  const LoginScreen({super.key, required this.alterarTema});
+import 'package:provider/provider.dart';class LoginScreen extends StatefulWidget {
+
+  const LoginScreen({super.key,});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -19,7 +21,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
 
 
-  void _fazerLogin() {
+  void _fazerLogin()async {
     String url = "https://api.liliaborges.com.br/api/";
     
     String email = _emailController.text;
@@ -51,11 +53,10 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Login"),
-        actions: [
-          IconButton(
-            onPressed: () => widget.alterarTema(),
-            icon: const Icon(Icons.dark_mode),
-          ),
+       actions: [
+          Consumer<ThemeController>(builder: (context, themeController, child){
+            return IconButton(onPressed: themeController.alternarTema, icon: Icon(themeController.iconeAtual));
+          })
         ],
       ),
       body: Padding(
