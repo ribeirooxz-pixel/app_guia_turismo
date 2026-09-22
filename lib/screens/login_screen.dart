@@ -1,51 +1,24 @@
-import 'dart:convert';
-
-import 'package:app_turismo/controllers/theme_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
+import 'package:app_turismo/controllers/theme_controller.dart';
+import 'package:provider/provider.dart';
+import 'home_screen.dart';
 
-
-import 'package:provider/provider.dart';class LoginScreen extends StatefulWidget {
-
-  const LoginScreen({super.key,});
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-
-  bool ver = true;
   final _emailController = TextEditingController();
   final _senhaController = TextEditingController();
 
-
-
-  void _fazerLogin()async {
-    String url = "https://api.liliaborges.com.br/api/";
-    
-    String email = _emailController.text;
-    String senha = _senhaController.text;
-
-    final response = await http.post(
-      Uri.parse(url),
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: jsonEncode({ "email": email, "password": senha}),
-    );
-
-    debugPrint(response.body);
-    if(response.statusCode == 200) {
-    Navigator.pushNamed(
+  void _fazerLogin() {
+    Navigator.pushReplacement(
       context,
-      "/home"
+      MaterialPageRoute(builder: (context) => HomeScreen()),
     );
-    } else {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text
-      ("Login ou senha inválidos")));
-    }
   }
 
   @override
@@ -53,10 +26,15 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Login"),
-       actions: [
-          Consumer<ThemeController>(builder: (context, themeController, child){
-            return IconButton(onPressed: themeController.alternarTema, icon: Icon(themeController.iconeAtual));
-          })
+        actions: [
+          Consumer<ThemeController>(
+            builder: (context, themeController, child) {
+              return IconButton(
+                onPressed: () => themeController.alterarTema(),
+                icon: Icon(themeController.iconeAtual),
+              );
+            },
+          ),
         ],
       ),
       body: Padding(

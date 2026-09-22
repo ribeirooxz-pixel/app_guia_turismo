@@ -10,7 +10,7 @@ IconData get iconeAtual {
   :Icons.dark_mode;
 }
 
-  void  alternarTema() {
+  void  alterarTema() {
     _temaAtual = _temaAtual == ThemeMode.light
     ? ThemeMode.dark
     : ThemeMode.light;
