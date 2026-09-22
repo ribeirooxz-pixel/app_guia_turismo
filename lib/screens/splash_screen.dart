@@ -1,10 +1,10 @@
-import 'package:app_turismo/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:app_turismo/controllers/theme_controller.dart';
 import 'package:app_turismo/controllers/lugares_controller.dart';
 import 'package:app_turismo/screens/login_screen.dart';
 import 'package:app_turismo/screens/home_screen.dart';
 import 'package:app_turismo/screens/lugares_screen.dart';
+import 'package:app_turismo/theme/app_theme.dart';
 import 'package:provider/provider.dart';
 
 class SplashScreen extends StatefulWidget {
