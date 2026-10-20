@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:app_turismo/controllers/theme_controller.dart';
+import 'package:app_turismo/controllers/auth_controller.dart';
 import 'package:provider/provider.dart';
-import 'home_screen.dart';
+import 'package:app_turismo/screens/home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -14,11 +15,30 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _senhaController = TextEditingController();
 
-  void _fazerLogin() {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => HomeScreen()),
-    );
+  Future<void> _fazerLogin() async {
+    final sucesso = await context.read<AuthController>().autenticarUsuario(
+          _emailController.text.trim(),
+          _senhaController.text,
+        );
+    if (!mounted) return;
+    if (sucesso) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const HomeScreen()),
+      );
+    } else {
+      final erro = context.read<AuthController>().erro;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(erro.isEmpty ? 'Não foi possível entrar.' : erro)),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _senhaController.dispose();
+    super.dispose();
   }
 
   @override
@@ -46,6 +66,7 @@ class _LoginScreenState extends State<LoginScreen> {
             const SizedBox(height: 32),
             TextField(
               controller: _emailController,
+              keyboardType: TextInputType.emailAddress,
               decoration: const InputDecoration(
                 labelText: "E-mail",
                 prefixIcon: Icon(Icons.email),
@@ -65,7 +86,9 @@ class _LoginScreenState extends State<LoginScreen> {
               width: double.infinity,
               height: 48,
               child: ElevatedButton(
-                onPressed: _fazerLogin,
+                onPressed: context.watch<AuthController>().carregando
+                    ? null
+                    : _fazerLogin,
                 child: const Text("Entrar"),
               ),
             ),

@@ -1,3 +1,4 @@
+import 'package:app_turismo/controllers/favoritos_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:app_turismo/controllers/lugares_controller.dart';
 import 'package:app_turismo/controllers/theme_controller.dart';
@@ -11,6 +12,14 @@ class LugaresScreen extends StatefulWidget {
 }
 
 class _LugaresScreenState extends State<LugaresScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.read<FavoritosController>().listarFavoritos();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -47,9 +56,20 @@ class _LugaresScreenState extends State<LugaresScreen> {
                   title: Text(lugar.nome),
                   subtitle: Text(lugar.descricao),
                   leading: CircleAvatar(child: Icon(Icons.place)),
-                  trailing: IconButton(
-                    onPressed: () {},
-                    icon: Icon(Icons.favorite),
+                  trailing: Consumer<FavoritosController>(
+                    builder: (context, favoritos, child) => IconButton(
+                      icon: Icon(
+                        favoritos.isFavorito(lugar.id ?? -1)
+                            ? Icons.favorite
+                            : Icons.favorite_border,
+                        color: favoritos.isFavorito(lugar.id ?? -1)
+                            ? Colors.red
+                            : Colors.grey,
+                      ),
+                      onPressed: lugar.id == null
+                          ? null
+                          : () => favoritos.alternarFavorito(lugar),
+                    ),
                   ),
                 ),
               );

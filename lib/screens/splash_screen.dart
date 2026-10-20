@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:app_turismo/controllers/theme_controller.dart';
 import 'package:app_turismo/controllers/lugares_controller.dart';
+import 'package:app_turismo/controllers/favoritos_controller.dart';
+import 'package:app_turismo/controllers/auth_controller.dart';
+import 'package:app_turismo/controllers/camera_controller.dart';
 import 'package:app_turismo/screens/login_screen.dart';
 import 'package:app_turismo/screens/home_screen.dart';
 import 'package:app_turismo/screens/lugares_screen.dart';
+import 'package:app_turismo/screens/tela_camera.dart';
 import 'package:app_turismo/theme/app_theme.dart';
 import 'package:provider/provider.dart';
 
@@ -21,6 +25,9 @@ class _SplashScreenState extends State<SplashScreen> {
       providers: [
         ChangeNotifierProvider(create: (context) => ThemeController()),
         ChangeNotifierProvider(create: (context) => LugaresController()),
+        ChangeNotifierProvider(create: (context) => FavoritosController()),
+        ChangeNotifierProvider(create: (context) => AuthController()),
+        ChangeNotifierProvider(create: (context) => CameraController()),
       ],
       child: Consumer<ThemeController>(
         builder: (context, themeController, child) {
@@ -34,6 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
               '/': (context) => LoginScreen(),
               'home': (context) => HomeScreen(),
               'lugares': (context) => LugaresScreen(),
+              'camera': (context) => const TelaCamera(),
             },
           );
         },

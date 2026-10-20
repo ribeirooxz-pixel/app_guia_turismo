@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:app_turismo/models/lugar_model.dart';
+import 'package:app_turismo/models/lugares_model.dart';
 import 'package:app_turismo/services/lugares_service.dart';
 
 class LugaresController extends ChangeNotifier {
   bool carregando = false;
   String? erro = "";
-  List<LugarModel> _lugares = [];
-  List<LugarModel> get lugares => _lugares;
+  List<LugaresModel> _lugares = [];
+  List<LugaresModel> get lugares => _lugares;
 
   LugaresController() {
     listarLugares();
@@ -23,7 +23,7 @@ class LugaresController extends ChangeNotifier {
 
       _lugares = listaLugares;
     } catch (e) {
-      erro = 'Erro: ${e.toString()}';
+      erro = 'Erro: $e';
     } finally {
       carregando = false;
       notifyListeners();

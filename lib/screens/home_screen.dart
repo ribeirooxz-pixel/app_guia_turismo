@@ -32,7 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const Spacer(),
           ElevatedButton(
             onPressed: () {
-              debugPrint("Botão clicado");
+              Navigator.pushNamed(context, 'lugares');
             },
             child: Text("acesse seu guia aqui"),
           ),

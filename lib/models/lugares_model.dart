@@ -1,4 +1,4 @@
-class LugarModel {
+class LugaresModel {
   int? id;
   String nome;
   double latitude;
@@ -6,7 +6,7 @@ class LugarModel {
   String descricao;
   String? categoria;
 
-  LugarModel({
+  LugaresModel({
     required this.nome,
     required this.latitude,
     required this.longitude,
@@ -16,14 +16,17 @@ class LugarModel {
   });
 
   // Vem da API como JSON e converte em Map
-  factory LugarModel.fromJson(Map<String, dynamic> json) {
-    return LugarModel(
-      nome: json['nome'],
-      latitude: json['latitude'],
-      longitude: json['longitude'],
-      categoria: json['categoria']['nome'] ?? json['categoria']['nome'],
+  factory LugaresModel.fromJson(Map<String, dynamic> json) {
+    return LugaresModel(
+      id: (json['id'] as num?)?.toInt(),
+      nome: json['nome']?.toString() ?? '',
+      latitude: (json['latitude'] as num?)?.toDouble() ?? 0,
+      longitude: (json['longitude'] as num?)?.toDouble() ?? 0,
+      categoria: json['categoria'] is Map
+          ? (json['categoria'] as Map)['nome']?.toString()
+          : json['categoria']?.toString(),
       descricao: json['descricao'] ?? "",
-      id: json['id'],
+      
     );
   }
 
