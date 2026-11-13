@@ -24,6 +24,10 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Permita o acesso à câmera para adicionar fotos aos lugares turísticos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Permita o acesso às fotos para adicionar imagens aos lugares turísticos.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

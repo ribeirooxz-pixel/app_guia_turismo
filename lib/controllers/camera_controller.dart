@@ -1,45 +1,81 @@
-
-
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:app_turismo/services/camera_service.dart';
+import 'package:app_turismo/services/session_service.dart';
 
-class CameraController extends ChangeNotifier{
+class CameraController extends ChangeNotifier {
   final CameraService _service = CameraService();
-    bool carregando = false;
-    String erro = "";
+  bool carregando = false;
+  String erro = '';
 
-    File? _imagemSelecionada;
-    File? get imagemSelecionada => _imagemSelecionada;
+  File? _imagemSelecionada;
+  File? get imagemSelecionada => _imagemSelecionada;
 
-    Future<void> pegarImagem() async{
-      
-      carregando = true;
+  void limparSelecao() {
+    _imagemSelecionada = null;
+    erro = '';
+    notifyListeners();
+  }
+
+  Future<void> pegarImagem() async {
+    carregando = true;
+    erro = '';
+    notifyListeners();
+
+    try {
+      final imagem = await _service.pegarGaleria();
+      if (imagem != null) _imagemSelecionada = imagem;
+    } catch (error) {
+      erro = 'Erro ao pegar imagem: $error';
+    } finally {
+      carregando = false;
       notifyListeners();
+    }
+  }
 
-      try{
-        _imagemSelecionada = await _service.pegarGaleria();
-      } catch(error) {
-        erro = "Erro ao pegar imagem $error";
-      } finally {
-        carregando = false;
-        notifyListeners();
-      }
+  Future<void> tirarFoto() async {
+    carregando = true;
+    erro = '';
+    notifyListeners();
+
+    try {
+      final imagem = await _service.pegarCamera();
+      if (imagem != null) _imagemSelecionada = imagem;
+    } catch (error) {
+      erro = 'Erro ao usar câmera: $error';
+    } finally {
+      carregando = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> enviarFoto(int lugarId) async {
+    final imagem = _imagemSelecionada;
+    if (imagem == null) {
+      erro = 'Selecione ou tire uma foto antes de enviar.';
+      notifyListeners();
+      return false;
     }
 
-   Future<void> tirarFoto() async{
-      
-      carregando = true;
-      notifyListeners();
+    carregando = true;
+    erro = '';
+    notifyListeners();
 
-      try{
-        _imagemSelecionada = await _service.pegarCamera();
-      } catch(error) {
-        erro = "Erro ao usar camera $error";
-      } finally {
-        carregando = false;
-        notifyListeners();
+    try {
+      final token = await SessionService().pegarToken();
+      if (token == null || token.isEmpty) {
+        erro = 'Faça login para adicionar uma foto ao lugar.';
+        return false;
       }
-   }
+      await _service.adicionarGaleria(lugarId, imagem, token);
+      return true;
+    } catch (error) {
+      erro = 'Erro ao enviar foto: $error';
+      return false;
+    } finally {
+      carregando = false;
+      notifyListeners();
+    }
+  }
 }

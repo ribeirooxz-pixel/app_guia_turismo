@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 import 'package:app_turismo/controllers/camera_controller.dart';
 
 class TelaCamera extends StatefulWidget {
-  const TelaCamera({super.key});
+  const TelaCamera({super.key, required this.lugarId});
+
+  final int lugarId;
 
   @override
   State<TelaCamera> createState() => _TelaCameraState();
@@ -11,68 +13,113 @@ class TelaCamera extends StatefulWidget {
 
 class _TelaCameraState extends State<TelaCamera> {
   @override
+  void initState() {
+    super.initState();
+    context.read<CameraController>().limparSelecao();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Usando a camera'),
-      ),
+      appBar: AppBar(title: const Text('Adicionar foto ao lugar')),
       body: Consumer<CameraController>(
         builder: (context, cameraController, child) => ListView(
-        padding: EdgeInsets.all(16),
-        children: [
-          Stack(
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  color: Colors.blueGrey[50],
+          padding: const EdgeInsets.all(16),
+          children: [
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                Container(
+                  decoration: BoxDecoration(color: Colors.blueGrey[50]),
+                  width: double.infinity,
+                  height: 300,
+                  child: cameraController.imagemSelecionada != null
+                      ? Image.file(
+                          cameraController.imagemSelecionada!,
+                          fit: BoxFit.contain,
+                        )
+                      : const Icon(Icons.image, size: 48),
                 ),
-                width: double.infinity,
-                height: 300,
-                child: cameraController.carregando 
-                ? CircularProgressIndicator() : cameraController.imagemSelecionada != null 
-                ? Image.file(cameraController.imagemSelecionada!) 
-                :Icon(Icons.image),
+                if (cameraController.carregando)
+                  const CircularProgressIndicator(),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: IconButton(
+                    onPressed: cameraController.carregando
+                        ? null
+                        : () => abrirModal(context, cameraController),
+                    icon: const Icon(Icons.camera_alt),
+                    tooltip: 'Tirar foto ou escolher da galeria',
+                  ),
+                ),
+              ],
+            ),
+            if (cameraController.erro.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                cameraController.erro,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
-              Positioned(
-                child: IconButton(
-                onPressed: () => abrirModal(context, cameraController), 
-                icon: Icon(Icons.camera_alt)),
-              )
             ],
-          )
-        ],
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed:
+                  cameraController.carregando ||
+                      cameraController.imagemSelecionada == null
+                  ? null
+                  : () async {
+                      final sucesso = await cameraController.enviarFoto(
+                        widget.lugarId,
+                      );
+                      if (!context.mounted) return;
+                      if (sucesso) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Foto adicionada ao lugar.'),
+                          ),
+                        );
+                        Navigator.pop(context, true);
+                      }
+                    },
+              icon: const Icon(Icons.upload),
+              label: const Text('Enviar foto'),
+            ),
+          ],
+        ),
       ),
-      )
     );
   }
-  
 }
 
-Future<void> abrirModal(BuildContext context, CameraController controller) async {
+Future<void> abrirModal(
+  BuildContext context,
+  CameraController controller,
+) async {
   await showModalBottomSheet(
-    context: context, 
+    context: context,
     builder: (context) => SizedBox(
-      height: 200,
+      height: 120,
       child: Column(
         children: [
           ListTile(
-            title: Text("Tirar foto"),
-            leading: Icon(Icons.camera_alt),
-            onTap: (){
-              controller.tirarFoto();
+            title: const Text('Tirar foto'),
+            leading: const Icon(Icons.camera_alt),
+            onTap: () {
               Navigator.pop(context);
+              controller.tirarFoto();
             },
           ),
           ListTile(
-            title: Text("Abrir galeria"),
-            leading: Icon(Icons.photo_library),
-            onTap: (){
-              controller.pegarImagem();
+            title: const Text('Abrir galeria'),
+            leading: const Icon(Icons.photo_library),
+            onTap: () {
               Navigator.pop(context);
+              controller.pegarImagem();
             },
-          )
+          ),
         ],
       ),
-    )
-    );
+    ),
+  );
 }

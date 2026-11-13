@@ -14,7 +14,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Barueri"),
+        title: Text("Turismo"),
         actions: [
           Consumer<ThemeController>(
             builder: (context, themeController, child) {
@@ -28,13 +28,13 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: Column(
         children: [
-          Text("Bem-vindo a Barueri"),
+          Text("Bem-vindo ao seu guia"),
           const Spacer(),
           ElevatedButton(
             onPressed: () {
               Navigator.pushNamed(context, 'lugares');
             },
-            child: Text("acesse seu guia aqui"),
+            child: Text("acesse aqui"),
           ),
         ],
       ),

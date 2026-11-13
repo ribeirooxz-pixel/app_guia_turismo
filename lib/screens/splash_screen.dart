@@ -41,7 +41,9 @@ class _SplashScreenState extends State<SplashScreen> {
               '/': (context) => LoginScreen(),
               'home': (context) => HomeScreen(),
               'lugares': (context) => LugaresScreen(),
-              'camera': (context) => const TelaCamera(),
+              'camera': (context) => TelaCamera(
+                lugarId: ModalRoute.of(context)!.settings.arguments as int,
+              ),
             },
           );
         },

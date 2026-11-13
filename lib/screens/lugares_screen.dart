@@ -2,6 +2,7 @@ import 'package:app_turismo/controllers/favoritos_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:app_turismo/controllers/lugares_controller.dart';
 import 'package:app_turismo/controllers/theme_controller.dart';
+import 'package:app_turismo/screens/tela_camera.dart';
 import 'package:provider/provider.dart';
 
 class LugaresScreen extends StatefulWidget {
@@ -55,21 +56,39 @@ class _LugaresScreenState extends State<LugaresScreen> {
                 child: ListTile(
                   title: Text(lugar.nome),
                   subtitle: Text(lugar.descricao),
-                  leading: CircleAvatar(child: Icon(Icons.place)),
-                  trailing: Consumer<FavoritosController>(
-                    builder: (context, favoritos, child) => IconButton(
-                      icon: Icon(
-                        favoritos.isFavorito(lugar.id ?? -1)
-                            ? Icons.favorite
-                            : Icons.favorite_border,
-                        color: favoritos.isFavorito(lugar.id ?? -1)
-                            ? Colors.red
-                            : Colors.grey,
+                  leading: const CircleAvatar(child: Icon(Icons.place)),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        tooltip: 'Adicionar foto ao lugar',
+                        icon: const Icon(Icons.add_a_photo),
+                        onPressed: lugar.id == null
+                            ? null
+                            : () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) =>
+                                      TelaCamera(lugarId: lugar.id!),
+                                ),
+                              ),
                       ),
-                      onPressed: lugar.id == null
-                          ? null
-                          : () => favoritos.alternarFavorito(lugar),
-                    ),
+                      Consumer<FavoritosController>(
+                        builder: (context, favoritos, child) => IconButton(
+                          icon: Icon(
+                            favoritos.isFavorito(lugar.id ?? -1)
+                                ? Icons.favorite
+                                : Icons.favorite_border,
+                            color: favoritos.isFavorito(lugar.id ?? -1)
+                                ? Colors.red
+                                : Colors.grey,
+                          ),
+                          onPressed: lugar.id == null
+                              ? null
+                              : () => favoritos.alternarFavorito(lugar),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               );
