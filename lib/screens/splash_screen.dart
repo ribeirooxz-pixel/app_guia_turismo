@@ -7,6 +7,7 @@ import 'package:app_turismo/controllers/camera_controller.dart';
 import 'package:app_turismo/screens/login_screen.dart';
 import 'package:app_turismo/screens/home_screen.dart';
 import 'package:app_turismo/screens/lugares_screen.dart';
+import 'package:app_turismo/screens/mapa_screen.dart';
 import 'package:app_turismo/screens/tela_camera.dart';
 import 'package:app_turismo/theme/app_theme.dart';
 import 'package:provider/provider.dart';
@@ -41,6 +42,7 @@ class _SplashScreenState extends State<SplashScreen> {
               '/': (context) => LoginScreen(),
               'home': (context) => HomeScreen(),
               'lugares': (context) => LugaresScreen(),
+              'mapa': (context) => const MapaScreen(),
               'camera': (context) => TelaCamera(
                 lugarId: ModalRoute.of(context)!.settings.arguments as int,
               ),

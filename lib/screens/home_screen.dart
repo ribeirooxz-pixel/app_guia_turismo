@@ -16,6 +16,11 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: Text("Turismo"),
         actions: [
+          IconButton(
+            tooltip: 'Abrir mapa',
+            icon: const Icon(Icons.map_outlined),
+            onPressed: () => Navigator.pushNamed(context, 'mapa'),
+          ),
           Consumer<ThemeController>(
             builder: (context, themeController, child) {
               return IconButton(
@@ -28,14 +33,8 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: Column(
         children: [
-          Text("Bem-vindo ao seu guia"),
+          Text("Bem-vindo ao seu guia de turismo!"),
           const Spacer(),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pushNamed(context, 'lugares');
-            },
-            child: Text("acesse aqui"),
-          ),
         ],
       ),
       floatingActionButton: FloatingActionButton(

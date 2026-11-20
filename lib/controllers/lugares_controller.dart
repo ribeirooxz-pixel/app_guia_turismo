@@ -19,7 +19,7 @@ class LugaresController extends ChangeNotifier {
 
     try {
       final lugaresService = LugaresService();
-      final listaLugares = await lugaresService.buscarLugares();
+      final listaLugares = await lugaresService.buscarTodosLugares();
 
       _lugares = listaLugares;
     } catch (e) {

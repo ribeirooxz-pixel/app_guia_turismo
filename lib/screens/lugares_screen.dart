@@ -25,7 +25,7 @@ class _LugaresScreenState extends State<LugaresScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Barueri"),
+        title: Text("Lugares Turisticos"),
         actions: [
           Consumer<ThemeController>(
             builder: (context, themeController, child) {
@@ -66,12 +66,12 @@ class _LugaresScreenState extends State<LugaresScreen> {
                         onPressed: lugar.id == null
                             ? null
                             : () => Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) =>
-                                      TelaCamera(lugarId: lugar.id!),
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        TelaCamera(lugarId: lugar.id!),
+                                  ),
                                 ),
-                              ),
                       ),
                       Consumer<FavoritosController>(
                         builder: (context, favoritos, child) => IconButton(

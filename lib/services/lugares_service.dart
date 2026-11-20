@@ -8,6 +8,31 @@ class LugaresService {
   int pagina = 1;
   int limite = 10;
 
+  Future<List<LugaresModel>> buscarTodosLugares() async {
+    final todosOsLugares = <LugaresModel>[];
+    final paginasVistas = <String>{};
+    const maximoDePaginas = 100;
+
+    for (var paginaAtual = 1; paginaAtual <= maximoDePaginas; paginaAtual++) {
+      final response = await http.get(
+        Uri.parse('$url?pagina=$paginaAtual&limite=$limite'),
+      );
+      if (response.statusCode != 200) {
+        throw Exception('Falha ao carregar locais: ${response.body}');
+      }
+
+      final responseData = jsonDecode(response.body) as Map<String, dynamic>;
+      final data = responseData['data'] as List<dynamic>;
+      final assinatura = data.map(jsonEncode).join('|');
+      if (!paginasVistas.add(assinatura)) break;
+      todosOsLugares.addAll(
+        data.map((item) => LugaresModel.fromJson(item as Map<String, dynamic>)),
+      );
+      if (data.length < limite) break;
+    }
+    return todosOsLugares;
+  }
+
   Future<List<LugaresModel>> buscarLugares() async {
     try {
       final response = await http.get(
