@@ -15,11 +15,12 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _senhaController = TextEditingController();
 
+  /// Executa o login convencional e abre a tela inicial no sucesso.
   Future<void> _fazerLogin() async {
     final sucesso = await context.read<AuthController>().autenticarUsuario(
-          _emailController.text.trim(),
-          _senhaController.text,
-        );
+      _emailController.text.trim(),
+      _senhaController.text,
+    );
     if (!mounted) return;
     if (sucesso) {
       Navigator.pushReplacement(
@@ -29,8 +30,31 @@ class _LoginScreenState extends State<LoginScreen> {
     } else {
       final erro = context.read<AuthController>().erro;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(erro.isEmpty ? 'Não foi possível entrar.' : erro)),
+        SnackBar(
+          content: Text(erro.isEmpty ? 'Não foi possível entrar.' : erro),
+        ),
       );
+    }
+  }
+
+  /// Executa a tentativa de login Google e trata seu resultado visual.
+  Future<void> _entrarComGoogle() async {
+    final authController = context.read<AuthController>();
+    final sucesso = await authController.autenticarComGoogle();
+    if (!mounted) return;
+
+    if (sucesso) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const HomeScreen()),
+      );
+      return;
+    }
+
+    if (authController.erro.isNotEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(authController.erro)));
     }
   }
 
@@ -62,7 +86,7 @@ class _LoginScreenState extends State<LoginScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text("Guia Turístico Barueri"),
+            const Text("Guia Turístico"),
             const SizedBox(height: 32),
             TextField(
               controller: _emailController,
@@ -90,6 +114,20 @@ class _LoginScreenState extends State<LoginScreen> {
                     ? null
                     : _fazerLogin,
                 child: const Text("Entrar"),
+              ),
+            ),
+            const SizedBox(height: 16),
+            const Text('ou'),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: OutlinedButton.icon(
+                onPressed: context.watch<AuthController>().carregando
+                    ? null
+                    : _entrarComGoogle,
+                icon: const Icon(Icons.g_mobiledata),
+                label: const Text('Continuar com Google'),
               ),
             ),
           ],

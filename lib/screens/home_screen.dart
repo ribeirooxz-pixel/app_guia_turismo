@@ -10,6 +10,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  /// Monta a tela inicial e os atalhos de navegação.
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,10 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       body: Column(
-        children: [
-          Text("Bem-vindo ao seu guia de turismo!"),
-          const Spacer(),
-        ],
+        children: [Text("Bem-vindo ao seu guia de turismo!"), const Spacer()],
       ),
       floatingActionButton: FloatingActionButton(
         child: Icon(Icons.place),

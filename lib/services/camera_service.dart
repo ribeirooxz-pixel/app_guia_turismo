@@ -8,18 +8,21 @@ class CameraService {
   static const String _baseUrl = 'https://guiaturismo.onrender.com';
   final ImagePicker _image = ImagePicker();
 
+  /// Abre a galeria e retorna a imagem escolhida, se houver.
   Future<File?> pegarGaleria() async {
     final XFile? imagem = await _image.pickImage(source: ImageSource.gallery);
     if (imagem == null) return null;
     return File(imagem.path);
   }
 
+  /// Abre a câmera e retorna a foto capturada, se houver.
   Future<File?> pegarCamera() async {
     final XFile? imagem = await _image.pickImage(source: ImageSource.camera);
     if (imagem == null) return null;
     return File(imagem.path);
   }
 
+  /// Envia uma imagem à galeria de um lugar com o JWT da API.
   Future<void> adicionarGaleria(int lugarId, File imagem, String token) async {
     final extensao = imagem.path.toLowerCase().split('.').last;
     final subtipo = switch (extensao) {

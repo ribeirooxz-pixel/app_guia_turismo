@@ -8,6 +8,7 @@ class LugaresService {
   int pagina = 1;
   int limite = 10;
 
+  /// Busca as páginas de lugares até encontrar a última página.
   Future<List<LugaresModel>> buscarTodosLugares() async {
     final todosOsLugares = <LugaresModel>[];
     final paginasVistas = <String>{};
@@ -33,6 +34,7 @@ class LugaresService {
     return todosOsLugares;
   }
 
+  /// Busca a página atual de lugares.
   Future<List<LugaresModel>> buscarLugares() async {
     try {
       final response = await http.get(

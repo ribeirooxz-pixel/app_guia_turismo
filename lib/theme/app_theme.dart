@@ -1,34 +1,38 @@
 import "package:flutter/material.dart";
 
- class AppTheme {
-   static ThemeData _buildTheme(Brightness brightness){
+class AppTheme {
+  /// Monta o tema a partir do brilho solicitado.
+  static ThemeData _buildTheme(Brightness brightness) {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: const Color.fromARGB(255, 57, 8, 77),
-      brightness: brightness
-      );
+      brightness: brightness,
+    );
 
-      return ThemeData(
-        colorScheme: colorScheme,
-        useMaterial3: true,
-        appBarTheme: AppBarTheme(
+    return ThemeData(
+      colorScheme: colorScheme,
+      useMaterial3: true,
+      appBarTheme: AppBarTheme(
+        backgroundColor: colorScheme.primary,
+        foregroundColor: colorScheme.onPrimary,
+        elevation: 0,
+        centerTitle: true,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
           backgroundColor: colorScheme.primary,
           foregroundColor: colorScheme.onPrimary,
-          elevation:  0,
-          centerTitle: true,
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: colorScheme.primary,
-            foregroundColor: colorScheme.onPrimary,
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12)
-            )
-          )
-        )
-      );
+      ),
+    );
+  }
 
-   }
-      static ThemeData lightTheme() => _buildTheme(Brightness.light);
-      static ThemeData darkTheme() => _buildTheme(Brightness.dark);
- }
+  /// Retorna a configuração do tema claro.
+  static ThemeData lightTheme() => _buildTheme(Brightness.light);
+
+  /// Retorna a configuração do tema escuro.
+  static ThemeData darkTheme() => _buildTheme(Brightness.dark);
+}

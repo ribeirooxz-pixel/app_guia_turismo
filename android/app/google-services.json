@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "1091289880639",
+    "project_id": "guia-turismo-9ef50",
+    "storage_bucket": "guia-turismo-9ef50.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1091289880639:android:cd2fb560bf56c25c21008a",
+        "android_client_info": {
+          "package_name": "com.example.app_turismo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1091289880639-e0q0gt0qbk40u8gtujl5l1ui41ms9hqh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.app_turismo",
+            "certificate_hash": "18476f992ff4dd6e79de70e7b1469475ad6620d3"
+          }
+        },
+        {
+          "client_id": "1091289880639-pqopt9d239cpltq4qprrcm1793u91mmh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxm9ph64juhXC73lPK1RjyT6Ee4xe67Rw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1091289880639-pqopt9d239cpltq4qprrcm1793u91mmh.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1091289880639-arq1m46joaujpefusu7645pfb8a3hp80.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.appTurismo"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

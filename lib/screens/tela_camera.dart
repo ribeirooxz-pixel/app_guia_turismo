@@ -92,6 +92,7 @@ class _TelaCameraState extends State<TelaCamera> {
   }
 }
 
+/// Apresenta as opções de câmera e galeria.
 Future<void> abrirModal(
   BuildContext context,
   CameraController controller,

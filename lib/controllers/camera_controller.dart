@@ -12,12 +12,14 @@ class CameraController extends ChangeNotifier {
   File? _imagemSelecionada;
   File? get imagemSelecionada => _imagemSelecionada;
 
+  /// Remove a imagem selecionada e a mensagem de erro atual.
   void limparSelecao() {
     _imagemSelecionada = null;
     erro = '';
     notifyListeners();
   }
 
+  /// Seleciona uma imagem da galeria do dispositivo.
   Future<void> pegarImagem() async {
     carregando = true;
     erro = '';
@@ -34,6 +36,7 @@ class CameraController extends ChangeNotifier {
     }
   }
 
+  /// Abre a câmera e guarda a foto capturada.
   Future<void> tirarFoto() async {
     carregando = true;
     erro = '';
@@ -50,6 +53,7 @@ class CameraController extends ChangeNotifier {
     }
   }
 
+  /// Envia a imagem selecionada para a galeria do lugar.
   Future<bool> enviarFoto(int lugarId) async {
     final imagem = _imagemSelecionada;
     if (imagem == null) {

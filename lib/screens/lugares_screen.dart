@@ -21,6 +21,7 @@ class _LugaresScreenState extends State<LugaresScreen> {
     });
   }
 
+  /// Monta a lista de lugares e as ações disponíveis para cada item.
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -66,12 +67,12 @@ class _LugaresScreenState extends State<LugaresScreen> {
                         onPressed: lugar.id == null
                             ? null
                             : () => Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) =>
-                                        TelaCamera(lugarId: lugar.id!),
-                                  ),
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) =>
+                                      TelaCamera(lugarId: lugar.id!),
                                 ),
+                              ),
                       ),
                       Consumer<FavoritosController>(
                         builder: (context, favoritos, child) => IconButton(

@@ -19,7 +19,7 @@ class LugaresModel {
     this.fotos = const [],
   });
 
-  // Vem da API como JSON e converte em Map
+  /// Cria um lugar a partir do JSON recebido da API.
   factory LugaresModel.fromJson(Map<String, dynamic> json) {
     return LugaresModel(
       id: (json['id'] as num?)?.toInt(),
@@ -34,6 +34,7 @@ class LugaresModel {
     );
   }
 
+  /// Confere se as coordenadas podem ser usadas no mapa.
   bool get temCoordenadas =>
       latitude.isFinite &&
       longitude.isFinite &&
@@ -43,7 +44,7 @@ class LugaresModel {
       longitude <= 180 &&
       (latitude != 0 || longitude != 0);
 
-  // converte em json para enviar para a API
+  /// Converte os campos do lugar para JSON.
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -56,6 +57,7 @@ class LugaresModel {
   }
 }
 
+/// Extrai as URLs de fotos dos formatos aceitos pela API.
 List<String> _lerFotos(Map<String, dynamic> json) {
   final urls = <String>{};
   for (final chave in [
@@ -73,6 +75,7 @@ List<String> _lerFotos(Map<String, dynamic> json) {
   return urls.toList();
 }
 
+/// Procura URLs de foto em valores simples, listas e objetos aninhados.
 void _adicionarFotos(Set<String> urls, dynamic valor) {
   if (valor is String && valor.trim().isNotEmpty) {
     final url = _normalizarUrlFoto(valor.trim());
@@ -109,6 +112,7 @@ void _adicionarFotos(Set<String> urls, dynamic valor) {
   }
 }
 
+/// Converte um caminho de foto em uma URL completa.
 String? _normalizarUrlFoto(String valor) {
   final uri = Uri.tryParse(valor);
   if (uri == null) return null;

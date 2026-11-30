@@ -9,8 +9,10 @@ class FavoritosController extends ChangeNotifier {
   String erro = '';
   List<LugaresModel> get favoritos => _favoritos;
 
+  /// Informa se o lugar já está marcado como favorito.
   bool isFavorito(int id) => _favoritos.any((favorito) => favorito.id == id);
 
+  /// Adiciona ou remove um lugar dos favoritos na API.
   Future<void> alternarFavorito(LugaresModel lugar) async {
     final id = lugar.id;
     if (id == null) return;
@@ -39,6 +41,7 @@ class FavoritosController extends ChangeNotifier {
     }
   }
 
+  /// Busca os favoritos do usuário autenticado.
   Future<void> listarFavoritos() async {
     carregando = true;
     erro = '';

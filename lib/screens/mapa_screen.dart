@@ -30,6 +30,7 @@ class _MapaScreenState extends State<MapaScreen> {
     _buscarLocalizacao(centralizar: true);
   }
 
+  /// Busca a localização atual e, se pedido, centraliza o mapa.
   Future<void> _buscarLocalizacao({required bool centralizar}) async {
     if (_buscandoLocalizacao) return;
     setState(() {
@@ -75,6 +76,7 @@ class _MapaScreenState extends State<MapaScreen> {
     }
   }
 
+  /// Converte falhas de localização em mensagens para a tela.
   String _mensagemErro(Object erro) {
     if (erro is PermissionDeniedException) {
       return 'Permissão de localização não concedida.';
@@ -202,6 +204,7 @@ class _MapaScreenState extends State<MapaScreen> {
     );
   }
 
+  /// Mostra detalhes e fotos do local em um painel inferior.
   void _mostrarLugar(BuildContext context, LugaresModel lugar) {
     showModalBottomSheet<void>(
       context: context,

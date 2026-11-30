@@ -20,6 +20,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  /// Configura os controllers, tema, rotas e tela inicial.
   @override
   Widget build(BuildContext context) {
     return MultiProvider(

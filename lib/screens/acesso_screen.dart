@@ -10,15 +10,21 @@ class AcessoScreen extends StatefulWidget {
 }
 
 class _AcessoScreenState extends State<AcessoScreen> {
+  /// Monta a tela de acesso e o controle do tema.
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Acesso"),
-       actions: [
-          Consumer<ThemeController>(builder: (context, themeController, child){
-            return IconButton(onPressed: themeController.alterarTema, icon: Icon(themeController.iconeAtual));
-          })
+        actions: [
+          Consumer<ThemeController>(
+            builder: (context, themeController, child) {
+              return IconButton(
+                onPressed: themeController.alterarTema,
+                icon: Icon(themeController.iconeAtual),
+              );
+            },
+          ),
         ],
       ),
     );

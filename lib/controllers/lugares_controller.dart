@@ -12,6 +12,7 @@ class LugaresController extends ChangeNotifier {
     listarLugares();
   }
 
+  /// Carrega os lugares da API e atualiza o estado da tela.
   Future<void> listarLugares() async {
     carregando = true;
     erro = "";
